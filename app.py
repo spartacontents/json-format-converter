@@ -6,7 +6,11 @@ st.set_page_config(page_title="JSON Refactor", page_icon="🔧")
 st.title("JSON Format Converter")
 st.caption("source.json 형식 → format.json 형식 변환기")
 
-uploaded = st.file_uploader("JSON 파일을 업로드하세요", type=["json"])
+col_file, col_name = st.columns([3, 1])
+with col_file:
+    uploaded = st.file_uploader("JSON 파일을 업로드하세요", type=["json"])
+with col_name:
+    file_prefix = st.text_input("파일명 (n-n)", value="1-1", placeholder="1-2")
 
 if uploaded is not None:
     try:
@@ -62,7 +66,7 @@ if uploaded is not None:
         st.download_button(
             label="JSON 파일 다운로드",
             data=result_json,
-            file_name="output.json",
+            file_name=f"{file_prefix}.json",
             mime="application/json",
             use_container_width=True,
         )
